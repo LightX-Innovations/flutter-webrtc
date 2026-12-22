@@ -32,7 +32,10 @@
 - (void)initialize:(CGSize)size {
     _renderSize = size;
     NSDictionary *videoSettings = @{
-        AVVideoCompressionPropertiesKey: @{AVVideoAverageBitRateKey: @(6*1024*1024)},
+        // APP-8357: 15 Mbps (was 6). 6 Mbps starved the iPad (ES) exam/DPAR
+        // recordings — on real DPAR footage 6 Mbps measured VMAF 62 vs 88 at
+        // 15 Mbps; 15/25/40 were indistinguishable, so 15 is the knee.
+        AVVideoCompressionPropertiesKey: @{AVVideoAverageBitRateKey: @(15*1024*1024)},
         AVVideoCodecKey: AVVideoCodecTypeH264,
         AVVideoHeightKey: @(size.height),
         AVVideoWidthKey: @(size.width),
